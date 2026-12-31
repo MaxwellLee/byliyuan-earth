@@ -1,6 +1,7 @@
 // Only a public, anonymous client configuration belongs on this static host.
 import {rpc,publicClient} from './dialect-config.js';
 const keyName='dialect.guest.v1', adminName='dialect.review.v1';
+const guestLifetime=180*86400000;
 export const online=!!(rpc&&publicClient);
 export const pendingMessage='投稿通道还没开放，录好后请先下载保存。';
 function guest(create=false){
@@ -9,7 +10,7 @@ function guest(create=false){
  if(item?.expires>Date.now()&&/^[0-9a-f]{64}$/.test(item.token))return item.token;
  if(!create)return '';
  const value=Array.from(crypto.getRandomValues(new Uint8Array(32)),n=>n.toString(16).padStart(2,'0')).join('');
- try{localStorage.setItem(keyName,JSON.stringify({token:value,expires:Date.now()+180*86400000}))}
+ try{localStorage.setItem(keyName,JSON.stringify({token:value,expires:Date.now()+guestLifetime}))}
  catch{throw Error('请允许本机保存投稿凭证，或先下载原录音。')}
  if(guest()!==value)throw Error('浏览器没有保存投稿凭证。');
  return value;
@@ -34,6 +35,13 @@ async function call(op,data={},proof=''){
   const result=await res.json();
   if(!result||typeof result!=='object'||Array.isArray(result))throw Error();
   if(result.error)throw Object.assign(Error(result.error),{status:result.status||400});
+  if(op==='submit' && payload.guest){
+   // Never overwrite a different identity created in another tab during an upload.
+   try{
+    const current=JSON.parse(localStorage.getItem(keyName));
+    if(current?.token===payload.guest) localStorage.setItem(keyName,JSON.stringify({token:payload.guest,expires:Date.now()+guestLifetime}));
+   }catch{} // A successful upload must not be retried because storage became unavailable.
+  }
   return result;
  }catch(e){if(e.status)throw e;throw Error('暂时连不上乡音台，请稍后再试。')}
  finally{clearTimeout(timeout)}
