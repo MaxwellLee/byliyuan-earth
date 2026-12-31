@@ -235,7 +235,7 @@ function recordingUi(live){
  else scope.reset();
  $('discard').disabled=live;$('preview').hidden=live||!selectedFile;
  $('draft-tools').hidden=live||!selectedFile;
- $('upload-file').disabled=live;form.querySelector('[type=submit]').disabled=live;
+ $('upload-file').disabled=live;$('submit-button').disabled=live||uploading||!online;
 }
 async function record(){
  if(recorder?.state==='recording'){stopRecording();return}
@@ -248,7 +248,7 @@ async function record(){
   if(epoch!==recordEpoch||tab!=='submit'){stream.getTracks().forEach(track=>track.stop());recordingUi(false);return}
   mediaStream=stream;
   const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));
-  const current=new MediaRecorder(stream,type?{mimeType:type}:undefined);recorder=current;
+  const current=new MediaRecorder(stream,{audioBitsPerSecond:96000,...(type?{mimeType:type}:{})});recorder=current;
   const chunks=[];let bytes=0,failed=false;
   current.ondataavailable=e=>{if(e.data.size){chunks.push(e.data);bytes+=e.data.size;if(bytes>=3*1024*1024)stopRecording()}};
   current.onerror=()=>{failed=true;$('record-message').textContent='录音中断，请重录或选择文件。';stopRecording();clearTracks()};
