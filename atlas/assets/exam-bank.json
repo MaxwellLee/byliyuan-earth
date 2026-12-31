@@ -1,0 +1,372 @@
+[
+  {
+    "title": "全国卷 A",
+    "questions": [
+      {
+        "city": "长春",
+        "lang": "东北官话",
+        "text": "今天隔网上吧看着这网站我觉着挺有意思 我就进来 挺带劲",
+        "audio": "national/national-turns/audio/ph-5437485f2bd553180882abea-0-2-2.mp3",
+        "credit": "边柯睿／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原录音时间轴剪辑。",
+        "src": "https://phonemica.net/x/5437485f2bd553180882abea/0",
+        "dur": 4.88,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人觉得这个网站怎么样？",
+        "choices": [
+          "看不明白",
+          "挺有意思",
+          "有点无聊"
+        ],
+        "answer": 1,
+        "explain": "前面说“挺有意思”，后面又用“挺带劲”表达了同样的感受。"
+      },
+      {
+        "city": "郑州",
+        "lang": "中原官话·郑州话",
+        "text": "然后后来听俺姑说，小时候家里都是，做个面汤，",
+        "audio": "national/conversation/Zhengzhou-1031.wav",
+        "credit": "Magic Data / TingChen-ppmc · CC BY-NC-ND 4.0 · 原语料发布的片段",
+        "src": "https://huggingface.co/datasets/TingChen-ppmc/Zhengzhou_Dialect_Conversational_Speech_Corpus/viewer/default/train?row=1031",
+        "dur": 5.217,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "question": "说话人是听谁讲起小时候家里的事的？",
+        "choices": [
+          "自己的姐姐",
+          "自己的舅妈",
+          "自己的姑姑"
+        ],
+        "answer": 2,
+        "explain": "开头的“听俺姑说”就是听自己的姑姑说。"
+      },
+      {
+        "city": "荆州·监利",
+        "lang": "西南官話 · 湖廣片 · 湘北小片",
+        "text": "有好远啊？你说你屋里离学校好远？",
+        "audio": "national/expansion-phon6/audio/ph-543748062bd553180882aad1-0-75920.m4a",
+        "credit": "民歌／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原作时间轴节选。",
+        "src": "https://phonemica.net/x/543748062bd553180882aad1/0",
+        "dur": 5.83,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人问的是从哪里到学校的距离？",
+        "choices": [
+          "对方家里",
+          "附近的车站",
+          "自己的单位"
+        ],
+        "answer": 0,
+        "explain": "这里的“你屋里”指对方的家，说话人想知道从家到学校有多远。"
+      },
+      {
+        "city": "长沙",
+        "lang": "湘语·长沙话",
+        "text": "然后我弟弟他就哈细伢子嘛他就觉得好像不好意思一样，",
+        "audio": "national/conversation/Changsha-101.wav",
+        "credit": "Magic Data / TingChen-ppmc · CC BY-NC-ND 4.0 · 原语料发布的片段",
+        "src": "https://huggingface.co/datasets/TingChen-ppmc/Changsha_Dialect_Conversational_Speech_Corpus/viewer/default/train?row=101",
+        "dur": 5.615,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "question": "录音里的“细伢子”指的是哪一类人？",
+        "choices": [
+          "年轻父母",
+          "小孩子",
+          "老年人"
+        ],
+        "answer": 1,
+        "explain": "“细伢子”指小孩子，录音里说的是弟弟年纪还小。"
+      },
+      {
+        "city": "天津",
+        "lang": "天津话",
+        "text": "对吧，你看四川人，都是大把大把辣椒，那么吃着，为嘛。",
+        "audio": "national/conversation/Tianjin-53.wav",
+        "credit": "Magic Data / TingChen-ppmc · CC BY-NC-ND 4.0 · 原语料发布的片段",
+        "src": "https://huggingface.co/datasets/TingChen-ppmc/Tianjin_Dialect_Conversational_Speech_Corpus/viewer/default/train?row=53",
+        "dur": 3.831,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "question": "说话人提到吃辣椒的习惯后，最后问了什么？",
+        "choices": [
+          "为什么",
+          "有多少",
+          "怎么办"
+        ],
+        "answer": 0,
+        "explain": "说话人提到吃辣椒的习惯，接着用“为嘛”追问原因。"
+      },
+      {
+        "city": "桂林",
+        "lang": "桂林话",
+        "text": "顾名思义，馒头就是一块长得好像“馒头”一样的石头。",
+        "audio": "national/nationwide-fill/audio/guilin-original-2.mp3",
+        "credit": "小超《桂林市的一个故事》，乡音苑 Phonemica，CC BY-NC-SA 4.0；从2026-11-06旧档原录截取。",
+        "src": "https://phonemica.net/x/543748062bd553180882aacc/0",
+        "dur": 7.91,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人提到的“馒头”究竟是什么？",
+        "choices": [
+          "一块蒸熟的面食",
+          "一只装面粉的袋子",
+          "一块形似馒头的石头"
+        ],
+        "answer": 2,
+        "explain": "“长得好像馒头”说的是外形，最后的“石头”才点明了实物。"
+      },
+      {
+        "city": "芜湖",
+        "lang": "江淮官话",
+        "text": "然後我家家婆奶奶家呢，燒柴火然後我一個表哥，一個表哥呢，他是木匠專門呢，那个，带（帮）人家做家具的",
+        "audio": "national/national-turns/audio/ph-543748412bd553180882ab8d-0-3-5.mp3",
+        "credit": "璐璐／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原录音时间轴剪辑。",
+        "src": "https://phonemica.net/x/543748412bd553180882ab8d/0",
+        "dur": 9.3,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人的表哥主要帮别人做什么？",
+        "choices": [
+          "运送柴火",
+          "制作家具",
+          "修理炉灶"
+        ],
+        "answer": 1,
+        "explain": "前面讲的是家里烧柴火，接着说表哥是木匠，专门给人做家具。"
+      },
+      {
+        "city": "恩平",
+        "lang": "恩平粤语 · 四邑片",
+        "text": "早上，妈妈入屋去叫醒他嘅仔：“仔，起床啦，去学校啦！”",
+        "audio": "national/yue-qinghai-fill/audio/ph-543746312bd553930782ab1d-0-1.mp3",
+        "credit": "小凤姐姐／乡音苑 Phonemica，CC BY-NC-SA 4.0。",
+        "src": "https://phonemica.net/x/543746312bd553930782ab1d/0",
+        "dur": 4.89,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "妈妈走进房间是为了什么？",
+        "choices": [
+          "叫儿子起床上学",
+          "催儿子收拾房间",
+          "提醒儿子早点休息"
+        ],
+        "answer": 0,
+        "explain": "妈妈先叫儿子起床，紧接着说明要去学校。"
+      },
+      {
+        "city": "苏州·西山",
+        "lang": "吳語 · 太湖片 · 蘇嘉湖小片",
+        "text": "班主任還教吾伲若何拿餃子包得好看又扎致蠻有勁個大家儕包好餃子哉",
+        "audio": "national/expansion-phon6/audio/ph-5437481f2bd553180882ab16-0-38070.m4a",
+        "credit": "庄小／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原作时间轴节选。",
+        "src": "https://phonemica.net/x/5437481f2bd553180882ab16/0",
+        "dur": 8.44,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "班主任教大家怎样把饺子包好，特别提到了哪两点？",
+        "choices": [
+          "皮薄、馅多",
+          "个头大、速度快",
+          "外形好看、包得结实"
+        ],
+        "answer": 2,
+        "explain": "录音用“好看”和“扎致”描述包好的饺子，分别说的是外形和牢实程度。"
+      },
+      {
+        "city": "宜春",
+        "lang": "赣语",
+        "text": "没上课我就开始写一个报告，是给老师的然后一直写到10点半，然后这个时候我就一定要去上班了，再不上班就来不及了。",
+        "audio": "national/national-turns/audio/ph-543748412bd553180882ab8e-0-2-3.mp3",
+        "credit": "薇拉／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原录音时间轴剪辑。",
+        "src": "https://phonemica.net/x/543748412bd553180882ab8e/0",
+        "dur": 10,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人为什么写到十点半就得停下来？",
+        "choices": [
+          "要去给老师交报告",
+          "再不出发上班就来不及了",
+          "马上要去教室上课"
+        ],
+        "answer": 1,
+        "explain": "报告是写给老师的，但最后一句说明当时必须赶去上班。"
+      }
+    ]
+  },
+  {
+    "title": "全国卷 B",
+    "questions": [
+      {
+        "city": "泉州·晋江",
+        "lang": "閩語 · 閩南 · 泉漳",
+        "text": "逐家好",
+        "audio": "national/archive/themed-audio/543746312bd553930782aacb-0-0.mp3",
+        "credit": "Giâm-serng Tân《晋江的一个故事》，乡音苑 Phonemica (K. P. van Dam, S. Hansen, J. Qi 编)，CC BY-NC-SA 4.0，按原站时间轴节选转码。",
+        "src": "https://phonemica.net/x/543746312bd553930782aacb/0",
+        "dur": 5.37,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人正在做什么？",
+        "choices": [
+          "向大家问好",
+          "向人道歉",
+          "向朋友告别"
+        ],
+        "answer": 0,
+        "explain": "“逐家”在这里指大家，整句是在向大家打招呼。"
+      },
+      {
+        "city": "上海",
+        "lang": "吴语·上海话",
+        "text": "葛末，阿拉辣辣搿问题高头呢，阿拉辣搿问题高头呢，就是讲哪能来认识呢",
+        "audio": "national/conversation/Shanghai-25.wav",
+        "credit": "Magic Data / TingChen-ppmc · CC BY-NC-ND 4.0 · 原语料发布的片段",
+        "src": "https://huggingface.co/datasets/TingChen-ppmc/Shanghai_Dialect_Conversational_Speech_Corpus/viewer/default/train?row=25",
+        "dur": 5.57,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "question": "录音里多次出现的“阿拉”，用普通话怎么说？",
+        "choices": [
+          "他们",
+          "你们",
+          "我们"
+        ],
+        "answer": 2,
+        "explain": "“阿拉”在这段上海话中是第一人称复数，指“我们”。"
+      },
+      {
+        "city": "无锡·宜兴",
+        "lang": "吳語 · 太湖片 · 毗陵小片",
+        "text": "我小辰光呢，一直是了我家阿姨家做的。",
+        "audio": "national/expansion-phon6/audio/ph-543748072bd553180882aadc-0-133560.m4a",
+        "credit": "小邹／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原作时间轴节选。",
+        "src": "https://phonemica.net/x/543748072bd553180882aadc/0",
+        "dur": 5.7,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人提到的“小辰光”指什么时候？",
+        "choices": [
+          "清晨的时候",
+          "小时候",
+          "不久以前"
+        ],
+        "answer": 1,
+        "explain": "“我小辰光”是在回忆自己年纪小的时候。"
+      },
+      {
+        "city": "汕尾",
+        "lang": "闽南语",
+        "text": "“白色個，人老了就有白頭毛，此個毋是喊老頭毛。”",
+        "audio": "national/expansion-phon6/audio/ph-5437484b2bd553180882aba5-0-68000.m4a",
+        "credit": "尤梓行／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原作时间轴节选。",
+        "src": "https://phonemica.net/x/5437484b2bd553180882aba5/0",
+        "dur": 7.05,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "录音里的“白头毛”指什么？",
+        "choices": [
+          "白色的帽子",
+          "白色的眉毛",
+          "变白的头发"
+        ],
+        "answer": 2,
+        "explain": "说话人提到人年纪大了会有“白头毛”，也就是白头发。"
+      },
+      {
+        "city": "南宁·横州平马",
+        "lang": "桂南平话",
+        "text": "我就……吖，细时候嘛，着屋头人骂了就是想哭既……",
+        "audio": "national/nationwide-fill/audio/nov28-543746312bd553930782ab0a-0-3140.mp3",
+        "credit": "大头／乡音苑 Phonemica，CC BY-NC-SA 4.0。",
+        "src": "https://phonemica.net/x/543746312bd553930782ab0a/0",
+        "dur": 5.461,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人小时候挨家里人骂，会有什么反应？",
+        "choices": [
+          "想哭",
+          "想笑",
+          "想睡觉"
+        ],
+        "answer": 0,
+        "explain": "“细时候”是小时候，后面说挨了家里人的骂就想哭。"
+      },
+      {
+        "city": "南京·高淳",
+        "lang": "吳語 · 宣州片 · 太高小片",
+        "text": "然后，他是小时候他一直到我家做作业",
+        "audio": "national/expansion-phon6/audio/ph-543746312bd553930782ab3c-0-7900.m4a",
+        "credit": "杨小洁／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原作时间轴节选。",
+        "src": "https://phonemica.net/x/543746312bd553930782ab3c/0",
+        "dur": 6.5,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "录音里提到的那个人小时候常去说话人家里做什么？",
+        "choices": [
+          "看电视",
+          "写作业",
+          "学做饭"
+        ],
+        "answer": 1,
+        "explain": "句尾说“到我家做作业”，说明去那里的目的。"
+      },
+      {
+        "city": "贵港",
+        "lang": "粤语",
+        "text": "放学之后个话我都系冇有直接返屋企然后系同同学河里边去游水",
+        "audio": "national/national-turns/audio/ph-543746312bd553930782aabc-0-10-11.mp3",
+        "credit": "81蓝天／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原录音时间轴剪辑。",
+        "src": "https://phonemica.net/x/543746312bd553930782aabc/0",
+        "dur": 8.4,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人回忆，放学后自己做了哪件事？",
+        "choices": [
+          "和同学去河里游泳",
+          "直接回家写作业",
+          "和老师去河边散步"
+        ],
+        "answer": 0,
+        "explain": "“冇有直接返屋企”表示没有直接回家，接着说和同学去河里“游水”。"
+      },
+      {
+        "city": "电白·水东",
+        "lang": "客家話 · 粵西片",
+        "text": "呃，记得係亻厓幼儿园个时候，有次六一儿童节愛上台表演跳舞。",
+        "audio": "national/expansion-phon6/audio/ph-543748062bd553180882aabf-0-72440.m4a",
+        "credit": "Billy Wang／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原作时间轴节选。",
+        "src": "https://phonemica.net/x/543748062bd553180882aabf/0",
+        "dur": 7.29,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人回忆的这场表演发生在哪个场合？",
+        "choices": [
+          "小学的开学典礼",
+          "中学的运动会",
+          "幼儿园的儿童节活动"
+        ],
+        "answer": 2,
+        "explain": "听到“幼儿园”和“六一儿童节”，就能确定这次上台跳舞的场合。"
+      },
+      {
+        "city": "杭州·余杭",
+        "lang": "吳語 · 太湖片 · 臨紹小片",
+        "text": "总归是，ya会得问工作哪个样子啊，对象有弗有寻好。",
+        "audio": "national/expansion-phon6/audio/ph-5437481c2bd553180882ab0e-0-46790.m4a",
+        "credit": "杀手贝／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原作时间轴节选。",
+        "src": "https://phonemica.net/x/5437481c2bd553180882ab0e/0",
+        "dur": 6.79,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "录音中，人们经常一起问起哪两件事？",
+        "choices": [
+          "住房和交通",
+          "工作和恋爱",
+          "读书和考试"
+        ],
+        "answer": 1,
+        "explain": "一问工作怎么样，二问对象找好了没有。“寻”在这里是找的意思。"
+      },
+      {
+        "city": "桃园·中坜",
+        "lang": "客家話 · 海陸",
+        "text": "當承蒙阿公，從細仔對亻厓 做人做事个用心栽培教育。",
+        "audio": "national/expansion-phon6/audio/ph-543743f02bd553f90382aacc-0-47460.m4a",
+        "credit": "Rhiap Giau Giau／乡音苑 Phonemica，CC BY-NC-SA 4.0；按原作时间轴节选。",
+        "src": "https://phonemica.net/x/543743f02bd553f90382aacc/0",
+        "dur": 7.29,
+        "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "question": "说话人为什么感谢阿公？",
+        "choices": [
+          "从小教自己做人做事",
+          "每天接送自己上下学",
+          "帮自己安排了一份工作"
+        ],
+        "answer": 0,
+        "explain": "说话人感谢阿公从小用心栽培自己，具体说到了“做人做事”。"
+      }
+    ]
+  }
+]
