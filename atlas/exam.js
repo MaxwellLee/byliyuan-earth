@@ -34,18 +34,107 @@ function prepare() {
  if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();
  return ctx.resume();
 }
-async function fetchFile(path,format) {
- const controller=new AbortController();
- const timeout=setTimeout(()=>controller.abort(),18000);
+async function fetchFile(path,format,controller=new AbortController()) {
+ const timeout=setTimeout(()=>controller.abort(),37000);
  try{
   const result=await fetch(path,{signal:controller.signal});
   if(!result.ok)throw Error('File unavailable');
   return await result[format]();
  }finally{clearTimeout(timeout)}
 }
+// The pack is ordered by round, so the sound check and first card are
+// playable before the rest of the 2.5 MB response finishes. Keep the bytes
+// from the original files for offline replay, independent of AudioContext.
+const raw=new Map(), waiters=new Map(), delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+let streaming=false,bankRequest;
+async function streamDeck() {
+ if(streaming||raw.size>=32)return;
+ streaming=true;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),120000);
+ try{
+  const response=await fetch('assets/exam-voices.pack?v=1231a',{signal:controller.signal,priority:'high'});
+  if(!response.ok||!response.body?.getReader)return;
+  const reader=response.body.getReader();
+  let chunk=new Uint8Array(0);
+  const next=async size=>{
+   if(!Number.isInteger(size)||size<1||size>524288)throw Error('Invalid pack entry');
+   const out=new Uint8Array(size);
+   for(let offset=0;offset<size;){
+    if(!chunk.length){
+     const {done,value}=await reader.read();
+     if(done)throw Error('Partial pack');
+     chunk=value;
+    }
+    const used=Math.min(chunk.length,size-offset);
+    out.set(chunk.subarray(0,used),offset);
+    chunk=chunk.subarray(used);
+    offset+=used;
+   }
+   return out.buffer;
+  };
+  const length=new DataView(await next(4)).getUint32(0,true);
+  const entries=JSON.parse(new TextDecoder().decode(await next(length)));
+  if(!Array.isArray(entries)||entries.length!==32)throw Error('Unknown pack');
+  for(const [path,size] of entries){
+   const bytes=await next(size);
+   if(!raw.has(path))raw.set(path,bytes);
+   waiters.get(path)?.(bytes);
+   waiters.delete(path);
+  }
+ }catch{
+  // Keep completed clips. Unfinished ones have individual static URLs.
+  controller.abort();
+ }finally{
+  clearTimeout(timeout);streaming=false;
+  for(const resolve of waiters.values())resolve(null);
+  waiters.clear();
+ }
+}
+function questions(){
+ return bankRequest??=fetchFile('assets/exam-bank.json?v=1','json').catch(error=>{
+  bankRequest=null;throw error;
+ });
+}
+function warm(){
+ streamDeck();
+ questions().catch(()=>{});
+}
+requestAnimationFrame(()=>setTimeout(warm,0));
+window.addEventListener('online',()=>{
+ warm();
+ if(inRoom()&&$('transport').dataset.action==='retry'&&!busy)readCard(false);
+});
+async function decode(path){
+ const unpack=async bytes=>{
+  if(!bytes)throw Error('Missing pack entry');
+  const audio=await ctx.decodeAudioData(bytes.slice(0));
+  raw.set(path,bytes);
+  return audio;
+ };
+ const bundled=raw.has(path)?Promise.resolve(raw.get(path)):
+  streaming?new Promise(resolve=>waiters.set(path,resolve)):Promise.resolve(null);
+ // Avoid a thundering herd of individual requests. Race a slow or failed
+ // stream against the original URL and cancel the slower fallback.
+ const fromPack=bundled.then(unpack).catch(()=>null);
+ const early=await Promise.race([fromPack,delay(6000)]);
+ if(early)return early;
+ const controller=new AbortController();
+ const direct=async()=>{
+  try{return await unpack(await fetchFile(path,'arrayBuffer',controller))}
+  catch(err){
+   if(controller.signal.aborted||navigator.onLine===false)throw err;
+   await delay(550);
+   return unpack(await fetchFile(path,'arrayBuffer',controller));
+  }
+ };
+ try{
+  return await Promise.any([fromPack.then(clip=>{if(!clip)throw Error('No packed clip');return clip}),direct()]);
+ }finally{controller.abort()}
+}
 function recording(path) {
  if(!cache.has(path)){
-  const task=fetchFile(path,'arrayBuffer').then(b=>ctx.decodeAudioData(b));
+  const task=decode(path);
   cache.set(path,task);
   task.catch(()=>cache.delete(path));
  }
@@ -141,7 +230,7 @@ async function readCard(replay) {
    // Intro and question numbers are optional when the connection is slow.
    const showCue=async(key,label)=>{
     loading(label);
-    const buffer=await Promise.race([recording(wave(key)).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),4800))]);
+    const buffer=await Promise.race([recording(wave(key)).catch(()=>null),delay(20000)]);
     if(!valid()||!buffer)return;
     transport('pause','暂停',label);
     if(document.hidden)pause();
@@ -294,7 +383,12 @@ $('submit').onclick=()=>{
   card.append(sum);
   if(!ok)card.append(make('p','你选了 '+letters[answers[i]]+' '+q.choices[answers[i]]));
   card.append(make('strong','正确答案　'+letters[q.answer]+' '+q.choices[q.answer]),make('p',q.explain));
-  const sound=make('audio','');sound.controls=true;sound.preload='none';sound.src=q.audio;
+  const sound=make('audio','');sound.controls=true;sound.preload='none';
+  if(raw.has(q.audio)){
+   const type={wav:'audio/wav',mp3:'audio/mpeg',m4a:'audio/mp4'}[q.audio.split('.').pop()];
+   sound.src=URL.createObjectURL(new Blob([raw.get(q.audio)],{type}));
+   sound.onerror=()=>{sound.onerror=null;URL.revokeObjectURL(sound.src);sound.src=q.audio};
+  }else sound.src=q.audio;
   sound.setAttribute('aria-label','重听第'+(i+1)+'题');
   sound.onplay=()=>document.querySelectorAll('#breakdown audio').forEach(a=>{if(a!==sound)a.pause()});
   card.ontoggle=()=>{if(!card.open)sound.pause()};
@@ -312,7 +406,11 @@ $('submit').onclick=()=>{
  $('feedback').textContent='';$('breakdown').replaceChildren(...cards);
  panel('report');
 };
-$('again').onclick=()=>{panel('desk');$('breakdown').replaceChildren();select(1-paper)};
+$('again').onclick=()=>{
+ panel('desk');
+ for(const a of $('breakdown').querySelectorAll('audio'))if(a.src.startsWith('blob:'))URL.revokeObjectURL(a.src);
+ $('breakdown').replaceChildren();select(1-paper);
+};
 $('share').onclick=async()=>{
  const url=new URL(location.href);url.hash='';url.search='?paper='+letters[paper];
  const text='全国方言听力测试 · 全国卷 '+letters[paper]+'，我拿了 '+$('score').textContent+'！十段乡音，你听得懂几句？ '+url.href;
@@ -337,7 +435,7 @@ $('begin').onclick=async()=>{
  lockDesk(true);
  try{
   stop();await prepare();tone(500);$('message').textContent='正在洗牌…';
-  bank??=await fetchFile('assets/exam-bank.json?v=1','json');
+  bank??=await questions();
   items=bank[paper].questions;
   answers=Array(items.length).fill(-1);reviewing=false;
   $('message').textContent=tip;panel('room');show(0);
