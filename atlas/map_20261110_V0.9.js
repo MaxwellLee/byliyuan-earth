@@ -1,4 +1,5 @@
-import {regionMarkers} from './regional-markers.js?v=12';
+import {readPacked,readJson} from './atlas-fetch.js';
+import {regionMarkers} from './regional-markers.js?v=20261213-ear';
 const NS='http://www.w3.org/2000/svg';
 // Same simple regional projection as the first prototype; decorative relief is not elevation data.
 export const project=([lng,lat])=>[(lng-73)*14,(54-lat)*17];
@@ -7,8 +8,8 @@ function polygonPath(rings){return rings.map(r=>r.map((p,i)=>`${i?'L':'M'}${fmt(
 function geometryPath(g){return g.type==='MultiPolygon'?g.coordinates.map(polygonPath).join(''):g.type==='Polygon'?polygonPath(g.coordinates):'';}
 function linePath(points){return points.map((p,i)=>`${i?'L':'M'}${fmt(project(p))}`).join('');}
 function curve(points){const p=points.map(project);return `M${fmt(p[0])}`+p.slice(1).map((v,i)=>{const prev=p[i],next=p[i+2]||v,before=p[i-1]||prev;return `C${fmt([prev[0]+(v[0]-before[0])/6,prev[1]+(v[1]-before[1])/6])} ${fmt([v[0]-(next[0]-prev[0])/6,v[1]-(next[1]-prev[1])/6])} ${fmt(v)}`;}).join('');}
-const palette=['#e9dba8','#d5d9b4','#d7d1c1','#bad2c0','#d9d8bb','#c8d7ce','#e8d0b8','#d3cee0'];
-function relief(taihu){
+const palette=['#f9d890','#d9df99','#f5d8ad','#91cfae','#fce3ab','#badcae','#f3bb8f','#b6dacf'];
+function relief(taihuPath){
  let seed=5731;const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
  const ridge=(a,b,count,size)=>Array.from({length:count},(_,i)=>{const t=i/(count-1),lng=a[0]+(b[0]-a[0])*t+(random()-.5)*1.1,lat=a[1]+(b[1]-a[1])*t+(random()-.5)*1.3,[x,y]=project([lng,lat]),s=size*(.7+random()*.6);return `<use href="#mountain" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(2)})"/>`;}).join('');
  const mountains=[[[74,42],[90,43],24,.9],[[79,36],[94,36],28,.9],[[79,30.5],[96,28.4],33,1.15],[[95,39],[103,36],18,.75],[[97.4,33],[101,26.2],23,1],[[104,33.8],[112,33.5],17,.55],[[116.4,41.2],[121,47.8],17,.55],[[126,41.5],[131,45.8],13,.5]].map(a=>ridge(...a)).join('');
@@ -26,24 +27,25 @@ function relief(taihu){
  const lakes=[[100.1,36.9,9,6],[112.8,29.3,4,7],[116.2,29.1,4,8]].map(([lng,lat,rx,ry])=>{const [x,y]=project([lng,lat]);return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#91bec0" stroke="#e5f0dc" stroke-width="1"/>`;}).join('');
  const plateauShape=polygonPath([[[77,30],[81,36],[91,37],[99,33],[98,27],[87,28]]]);
  const desertShape=polygonPath([[[77,38],[80,41],[89,41],[92,38],[87,36.8],[81,37]]]);
- return `<g class="relief" clip-path="url(#china-clip)"><path d="${plateauShape}" fill="#a9bda2" opacity=".35"/><path d="${desertShape}" fill="#dfc99d" opacity=".52"/><g class="contours">${plateau}</g><g class="dunes">${dunes}</g><g class="mountain-ranges">${mountains}</g><g class="hills">${hills}</g><g class="rivers">${riverMarkup}${lakes}<path class="taihu-water" d="${geometryPath(taihu.features[0].geometry)}" fill="#91bec0" fill-rule="evenodd" stroke="#e5f0dc" stroke-width=".35"/></g><rect x="0" y="0" width="950" height="1000" fill="url(#print-dots)" opacity=".22"/></g>`;
+ return `<g class="relief" clip-path="url(#china-clip)"><path d="${plateauShape}" fill="#75b398" opacity=".35"/><path d="${desertShape}" fill="#e9b565" opacity=".52"/><g class="contours">${plateau}</g><g class="dunes">${dunes}</g><g class="mountain-ranges">${mountains}</g><g class="hills">${hills}</g><g class="rivers">${riverMarkup}${lakes}<path class="taihu-water" d="${taihuPath}" fill="#91bec0" fill-rule="evenodd" stroke="#e5f0dc" stroke-width=".35"/></g><rect x="0" y="0" width="950" height="1000" fill="url(#print-dots)" opacity=".15"/></g>`;
 }
 
 export async function createMap({stage,container,markerLayer,cities,onSelect}){
- const [world,china,taihu]=await Promise.all(['./assets/world-land.json','./assets/china.json','./assets/taihu-water.json'].map(async url=>{const r=await fetch(url);if(!r.ok)throw new Error('地图资源未加载');return r.json();}));
- if(!Array.isArray(world.features)||!Array.isArray(china.features))throw new Error('地图数据格式错误');
- const paths=china.features.map(f=>geometryPath(f.geometry)).filter(Boolean);
+ const [worldPaths,paths,lakePaths]=await readPacked('assets/geography.pack',async()=>{
+  const collections=await Promise.all(['./assets/world-land.json','./assets/china.json','./assets/taihu-water.json'].map(readJson));
+  return collections.map(collection=>collection.features.map(f=>geometryPath(f.geometry)));
+ });
  const svg=document.createElementNS(NS,'svg');svg.setAttribute('aria-hidden','true');svg.classList.add('atlas-map');
  svg.innerHTML=`<defs>
   <clipPath id="china-clip" clipPathUnits="userSpaceOnUse"><path d="${paths.join('')}"/></clipPath>
   <pattern id="print-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#717e68"/></pattern>
   <linearGradient id="land-wash" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff8d5" stop-opacity=".25"/><stop offset=".5" stop-color="#f3eddb" stop-opacity="0"/><stop offset="1" stop-color="#6b9d84" stop-opacity=".13"/></linearGradient>
-  <g id="mountain"><path d="M-17 6 -5-15 2-7 8-23 24 7Z" fill="#c6cbb4"/><path d="m-5-15 4 21 6-7 3-22 16 30H-1Z" fill="#93a68e" opacity=".68"/><path d="m-9-8 4-7 3 9 4-1 6-16 5 10-5-3-4 8-3-1-2 4-4-5Z" fill="#f2e9d2"/><path d="m-17 6 12-21 7 8 6-16L24 7m-16-30-3 22m-10-14 4 21" stroke="#667a6c" stroke-opacity=".5" stroke-width=".7" fill="none"/></g>
+  <g id="mountain"><path d="M-17 6 -5-15 2-7 8-23 24 7Z" fill="#c6cbb4"/><path d="m-5-15 4 21 6-7 3-22 16 30H-1Z" fill="#558f76" opacity=".68"/><path d="m-9-8 4-7 3 9 4-1 6-16 5 10-5-3-4 8-3-1-2 4-4-5Z" fill="#f2e9d2"/><path d="m-17 6 12-21 7 8 6-16L24 7m-16-30-3 22m-10-14 4 21" stroke="#667a6c" stroke-opacity=".5" stroke-width=".7" fill="none"/></g>
   <g id="hill"><path d="M-11 3Q-1-10 10 3" fill="#a6bda4" fill-opacity=".45" stroke="#778f79" stroke-opacity=".48" stroke-width=".7"/><path d="M-7 5Q4-6 15 5" fill="none" stroke="#81977d" stroke-opacity=".25" stroke-width=".7"/></g>
- </defs><g id="map-scene"><g class="foreign-land">${world.features.map(f=>`<path d="${geometryPath(f.geometry)}"/>`).join('')}</g>
+ </defs><g id="map-scene"><g class="foreign-land">${worldPaths.map(d=>`<path d="${d}"/>`).join('')}</g>
  <g class="china-base">${paths.map(d=>`<path d="${d}"/>`).join('')}</g>
  <g class="provinces">${paths.map((d,i)=>`<path class="province" d="${d}" fill="${palette[(i*3)%palette.length]}"/>`).join('')}</g>
- <g clip-path="url(#china-clip)"><rect x="0" y="0" width="950" height="1100" fill="url(#land-wash)"/></g>${relief(taihu)}
+ <g clip-path="url(#china-clip)"><rect x="0" y="0" width="950" height="1100" fill="url(#land-wash)"/></g>${relief(lakePaths[0])}
  <g class="province-edges">${paths.map(d=>`<path d="${d}"/>`).join('')}</g></g>`;
  container.append(svg);const scene=svg.querySelector('#map-scene');
  const markers=regionMarkers(markerLayer,cities,project,onSelect);
@@ -52,27 +54,33 @@ export async function createMap({stage,container,markerLayer,cities,onSelect}){
  // Fit the mainland, Hainan and Taiwan with the margins of the national overview.
  const [west,north]=project([73.50,53.56]),[east,south]=project([135.10,18.10]);
  const fit=()=>Math.max(.1,Math.min(width*.958/(east-west),height*.975/(south-north)));
+ let paintFrame=0;
+ function scheduleRender(){if(!paintFrame)paintFrame=requestAnimationFrame(render);}
  function render(){
+  if(paintFrame)cancelAnimationFrame(paintFrame);
+  paintFrame=0;
   scene.setAttribute('transform',`translate(${tx} ${ty}) scale(${base*k})`);
   stage.dataset.zoom=k.toFixed(3);
   markers.render({width,height,scale:base*k,tx,ty,k});
  }
  function home(){k=1;base=fit();tx=(width-(east+west)*base)/2;ty=(height-(south+north)*base)/2;render();}
  function resize(){const first=width===1,oldWidth=width,oldHeight=height,oldBase=base;const cx=(oldWidth/2-tx)/(oldBase*k),cy=(oldHeight/2-ty)/(oldBase*k);width=stage.clientWidth;height=stage.clientHeight;svg.setAttribute('viewBox',`0 0 ${width} ${height}`);base=fit();if(first||k===1)home();else{tx=width/2-cx*base*k;ty=height/2-cy*base*k;render();}}
- function zoom(factor,x=width/2,y=height/2){const next=Math.max(.55,Math.min(35,k*factor)),ratio=next/k;tx=x-(x-tx)*ratio;ty=y-(y-ty)*ratio;k=next;render();}
+ function zoom(factor,x=width/2,y=height/2,defer=false){const next=Math.max(.55,Math.min(35,k*factor)),ratio=next/k;tx=x-(x-tx)*ratio;ty=y-(y-ty)*ratio;k=next;if(defer)scheduleRender();else render();}
  function focus(lng,lat){const [x,y]=project([lng,lat]);k=Math.max(k,3.5);tx=width*.5-x*base*k;ty=height*.56-y*base*k;render();}
- stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0012),e.clientX-r.left,e.clientY-r.top);},{passive:false});
- const pointers=new Map();let gesture=null,dragged=false,ignoreClickUntil=0;
+ stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0012),e.clientX-r.left,e.clientY-r.top,true);},{passive:false});
+ const pointers=new Map();let gesture=null,dragged=false,ignoreClickUntil=0,gestureRect=null;
  function captureGesture(){const p=[...pointers.values()];if(!p.length){gesture=null;return;}const mid=p.length===1?p[0]:{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2};gesture={x:mid.x,y:mid.y,tx,ty,k,distance:p.length===2?Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y):0};}
+ stage.addEventListener('dragstart',e=>e.preventDefault());
  stage.addEventListener('pointerdown',e=>{
-  if(e.button!==0)return;
-  const r=stage.getBoundingClientRect();if(!pointers.size)dragged=false;
+  if(e.button!==0||pointers.size>=2)return;
+  if(!pointers.size){dragged=false;ignoreClickUntil=0;gestureRect=stage.getBoundingClientRect();}
+  const r=gestureRect;
   pointers.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});captureGesture();
-  if(!e.target.closest('button'))stage.setPointerCapture(e.pointerId);
+  stage.setPointerCapture(e.pointerId);
  });
  stage.addEventListener('pointermove',e=>{
   if(!pointers.has(e.pointerId)||!gesture)return;
-  const r=stage.getBoundingClientRect();pointers.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
+  const r=gestureRect;pointers.set(e.pointerId,{x:e.clientX-r.left,y:e.clientY-r.top});
   const p=[...pointers.values()],mid=p.length===2?{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2}:p[0];
   if(!dragged&&p.length===1&&Math.hypot(mid.x-gesture.x,mid.y-gesture.y)<5)return;
   dragged=true;stage.classList.add('dragging');
@@ -80,11 +88,13 @@ export async function createMap({stage,container,markerLayer,cities,onSelect}){
   if(p.length===2&&gesture.distance){
    k=Math.max(.55,Math.min(35,gesture.k*Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)/gesture.distance));
    const ratio=k/gesture.k;tx=mid.x-(gesture.x-gesture.tx)*ratio;ty=mid.y-(gesture.y-gesture.ty)*ratio;
-  }else{tx=gesture.tx+mid.x-gesture.x;ty=gesture.ty+mid.y-gesture.y;}render();
+  }else{tx=gesture.tx+mid.x-gesture.x;ty=gesture.ty+mid.y-gesture.y;}scheduleRender();
  });
- const end=e=>{if(!pointers.delete(e.pointerId))return;captureGesture();if(!pointers.size){stage.classList.remove('dragging');if(dragged)ignoreClickUntil=performance.now()+360;}};
- window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);stage.addEventListener('lostpointercapture',end);
+ const end=e=>{if(!pointers.delete(e.pointerId))return;captureGesture();if(!pointers.size){gestureRect=null;stage.classList.remove('dragging');if(paintFrame)render();if(dragged)ignoreClickUntil=performance.now()+360;}};
+ window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);stage.addEventListener('lostpointercapture',e=>{if(e.target===stage)end(e);});
+ const resetGesture=()=>{pointers.clear();gesture=null;gestureRect=null;stage.classList.remove('dragging');};
+ window.addEventListener('blur',resetGesture);
  stage.addEventListener('click',e=>{if(e.detail&&performance.now()<ignoreClickUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
  stage.addEventListener('keydown',e=>{if(e.target!==stage)return;const moves={ArrowLeft:[55,0],ArrowRight:[-55,0],ArrowUp:[0,55],ArrowDown:[0,-55]};if(moves[e.key]){e.preventDefault();tx+=moves[e.key][0];ty+=moves[e.key][1];render();}else if(e.key==='+'||e.key==='='){e.preventDefault();zoom(1.22);}else if(e.key==='-'){e.preventDefault();zoom(1/1.22);}else if(e.key==='Home'){e.preventDefault();home();}});
- const observer=new ResizeObserver(resize);observer.observe(stage);resize();return {home,zoom,focus,select(id,gender){markers.select(id,gender);render();},getView(){return {k,cx:(width/2-tx)/(base*k),cy:(height/2-ty)/(base*k)};},setView(v){if(!v)return;k=v.k;tx=width/2-v.cx*base*k;ty=height/2-v.cy*base*k;render();},dispose(){observer.disconnect();svg.remove();markers.dispose();}};
+ const observer=new ResizeObserver(resize);observer.observe(stage);resize();return {home,zoom,focus,select(id,gender){markers.select(id,gender);render();},getView(){return {k,cx:(width/2-tx)/(base*k),cy:(height/2-ty)/(base*k)};},setView(v){if(!v)return;k=v.k;tx=width/2-v.cx*base*k;ty=height/2-v.cy*base*k;render();},dispose(){observer.disconnect();if(paintFrame)cancelAnimationFrame(paintFrame);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);window.removeEventListener('blur',resetGesture);svg.remove();markers.dispose();}};
 }

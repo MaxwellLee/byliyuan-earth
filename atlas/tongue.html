@@ -1,1 +1,94 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>弹舌地图 · 方言中国</title><link rel="canonical" href="https://dialect-earth-three-cities-20261104.pretty-park-3790.chatgpt.site/atlas/tongue"><meta name="referrer" content="no-referrer"><script>location.replace("https://dialect-earth-three-cities-20261104.pretty-park-3790.chatgpt.site/atlas/tongue" + location.search + location.hash);</script></head><body><p><a href="https://dialect-earth-three-cities-20261104.pretty-park-3790.chatgpt.site/atlas/tongue">打开弹舌地图</a></p></body></html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff9ec">
+<title>弹舌地图 · 方言中国</title>
+<link rel="icon" href="assets/atlas-icon-v1.webp">
+<link rel="preload" href="assets/ear-stations.json" as="fetch" crossorigin>
+<link rel="preload" href="assets/regional-guides/map-portraits-v3.webp" as="image">
+<link rel="preload" href="assets/geography.pack" as="fetch" crossorigin>
+<link rel="stylesheet" href="audition_20261110_V0.9.css">
+<link rel="stylesheet" href="regional-map.css?v=20261129-atlas2">
+<link rel="stylesheet" href="radio-theme.css?v=20261213-ear">
+<link rel="stylesheet" href="tongue.css?v=12131">
+<link rel="stylesheet" href="hunao-nav.css?v=1231"><script defer src="hunao-nav.js?v=1231"></script></head>
+<body>
+<header class="mast">
+ <a href="index.html" class="brand voice-brand">
+  <img src="assets/atlas-icon-v1.webp" width="96" height="96" alt="">
+  <h1><img src="assets/voice-wordmark.webp" alt="方言中国" width="780" height="247"></h1>
+ </a>
+ <nav class="channels" aria-label="频道">
+  <a href="index.html"><svg aria-hidden="true" class="iv" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16m6-14v16"/></svg>返回地图</a>
+  <a href="radio-play.html"><svg aria-hidden="true" class="iv" viewBox="0 0 24 24"><path d="M16 10a7 7 0 0 1-7 7H8l-5 3 1-5A7 7 0 1 1 16 10z M17 9a6 6 0 0 1 3 9l1 3-4-1a6 6 0 0 1-5-1M6 10h.5m2.5 0h.5m2.5 0h.5"/></svg>鸡同鸭讲</a>
+  <a href="tune.html"><svg aria-hidden="true" class="iv" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3 M3 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M16 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"/></svg>听声辩位<span class="hot">新</span></a>
+ </nav>
+ <a id="contribute-here" class="record-link" href="community.html?tab=submit"><svg aria-hidden="true" class="iv" viewBox="0 0 24 24"><path d="M8 6a4 4 0 1 1 8 0v5a4 4 0 1 1-8 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg>录一句家乡话</a>
+</header>
+<main>
+<section class="world" aria-label="弹舌地图">
+ <div class="ear-brand"><h1>弹舌地图</h1><span id="summary" aria-live="polite"></span></div>
+ <div id="map-stage" tabindex="0" aria-label="点人像选地区。滚轮、双指或加减键缩放。"><div id="map-canvas"></div><div id="city-markers"></div></div>
+ <div class="atlas-toolbar">
+  <button id="home" aria-label="全国全景">⌖</button><button id="zoom-in" aria-label="放大地图">＋</button><button id="zoom-out" aria-label="缩小地图">−</button>
+ </div>
+ <div id="filters" role="group" aria-label="筛选听点"><button data-cat="all" aria-pressed="true">全部</button><button data-cat="sound">有录音</button><button data-cat="tap">闪音</button><button data-cat="trill">颤音</button><button data-cat="check">待辨</button></div>
+</section>
+<aside id="sound-panel" class="sound-panel" aria-label="弹舌对听">
+ <div id="loading">正在调频…</div>
+ <div id="listening" hidden>
+ <div class="tuner">
+   <div class="locator"><div><small id="region-note"></small><h2 id="name"></h2></div>
+   <button type="button" id="directory" aria-haspopup="dialog">换地区 ⌄</button></div>
+   <div id="quick" aria-label="精选地点"></div>
+   <p id="note"></p>
+ </div>
+ <section class="audio-card">
+  <div id="picture">
+   <div id="poster"><div id="word"></div><div id="gloss"></div></div>
+   <div id="frame"></div>
+  </div>
+  <div id="controls">
+   <button id="listen">▶ 听原声</button>
+   <button id="speed" aria-pressed="false">慢放</button><button id="loop" aria-pressed="false">循环</button>
+   <button id="close-frame" hidden>收起原片</button>
+   <a id="origin" target="_blank" rel="noopener noreferrer">出处 ↗</a>
+  </div>
+ </section>
+ <div id="clips" aria-label="点击换词"></div>
+ <div id="status" role="status" aria-live="polite"></div>
+ <div id="reference">
+   <div class="subhead"><h3>对着听</h3><button id="challenge" aria-haspopup="dialog" hidden>蒙眼听 5 题 →</button></div>
+   <div class="reference-grid">
+    <button data-ref="tap"><b>[ɾ]</b>轻点一下</button><button data-ref="trill"><b>[r]</b>连续颤动</button><button data-ref="sakura" lang="ja"><b>さくら</b><span lang="zh-CN">日语 · 樱花</span></button>
+   </div>
+   <p>日语ら行常见的是短促的闪音。听“さくら”最后的ら，舌尖轻碰一下就离开，不用一直颤。</p>
+ </div>
+ <a id="invite" class="invite" href="community.html?tab=submit"></a>
+ <details id="citations"><summary>听点依据与原始出处</summary>
+ <div id="credit"></div>
+ <p><a href="https://tufs.repo.nii.ac.jp/record/5762/files/ijs10%E2%80%9001.pdf#page=6" target="_blank" rel="noopener">东京外国语大学 · 日语ら行研究 ↗</a>　<a href="https://en.wiktionary.org/wiki/桜#Japanese" target="_blank" rel="noopener">さくら · Higa4，CC0 ↗</a></p>
+ <p>国际音标对照由 Peter Isotalo 录制，转为 MP3。
+ <a href="https://commons.wikimedia.org/wiki/File:Alveolar_tap.ogg" target="_blank" rel="noopener">闪音原档</a>、<a href="https://commons.wikimedia.org/wiki/File:Alveolar_trill.ogg" target="_blank" rel="noopener">颤音原档</a>及转码版沿用 <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>。</p>
+ <p>地点按市县示意，乡镇级材料共用所属县市的点位。文献描述适用于相应调查点和发音人。待辨条目只提供听辨线索。</p>
+ </details>
+ </div>
+</aside>
+</main>
+<dialog id="directory-pop" aria-labelledby="caption">
+ <div class="subhead"><h2 id="caption">换个地方听</h2><button id="close-directory" aria-label="关闭">×</button></div>
+ <input id="query" placeholder="搜索沙洋、莒县、白马语、豆…" type="search" aria-label="搜索听点">
+ <div id="choices"></div>
+</dialog>
+<dialog id="blind" aria-labelledby="blind-title">
+ <div class="subhead"><span id="round"></span><button id="blind-close" aria-label="结束听辨">×</button></div>
+ <h2 id="blind-title">舌尖弹了几下？</h2>
+ <button id="replay" aria-label="再听一遍"><span aria-hidden="true">▶</span> 再听一遍</button>
+ <div id="blind-answers">
+  <button data-sound="tap">一下</button><button data-sound="trill">连续颤动</button><button data-sound="other">都没有</button>
+ </div>
+ <p id="verdict" role="status"></p>
+ <button id="next-round" hidden>下一题 →</button>
+</dialog>
+<audio id="audio" preload="none"></audio>
+<script type="module" src="tongue.js?v=12131"></script>
+</body></html>

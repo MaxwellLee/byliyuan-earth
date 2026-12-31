@@ -1,1 +1,64 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>听音寻城 · 方言中国</title><link rel="canonical" href="https://dialect-earth-three-cities-20261104.pretty-park-3790.chatgpt.site/atlas/tune"><meta name="referrer" content="no-referrer"><script>location.replace("https://dialect-earth-three-cities-20261104.pretty-park-3790.chatgpt.site/atlas/tune" + location.search + location.hash);</script></head><body><p><a href="https://dialect-earth-three-cities-20261104.pretty-park-3790.chatgpt.site/atlas/tune">打开听音寻城</a></p></body></html>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9ec"><title>听声辩位 · 方言中国</title>
+<link rel="icon" href="assets/atlas-icon-v1.webp">
+<link rel="stylesheet" href="mast.css?v=20261212"><link rel="stylesheet" href="tune.css?v=20261212">
+<link rel="preload" href="assets/tune-in.webp" as="image">
+<link rel="stylesheet" href="hunao-nav.css?v=1231"><script defer src="hunao-nav.js?v=1231"></script></head>
+<body>
+<header class="mast">
+ <a href="index.html" class="brand voice-brand">
+  <img src="assets/atlas-icon-v1.webp" width="96" height="96" alt="">
+  <h1><img src="assets/voice-wordmark.webp" alt="方言中国" width="780" height="247"></h1>
+ </a>
+ <nav class="channels" aria-label="频道">
+  <a href="index.html"><svg aria-hidden="true" class="iv" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16m6-14v16"/></svg>方言地图</a>
+  <a href="radio-play.html"><svg aria-hidden="true" class="iv" viewBox="0 0 24 24"><path d="M16 10a7 7 0 0 1-7 7H8l-5 3 1-5A7 7 0 1 1 16 10z M17 9a6 6 0 0 1 3 9l1 3-4-1a6 6 0 0 1-5-1M6 10h.5m2.5 0h.5m2.5 0h.5"/></svg>鸡同鸭讲</a>
+  <a href="tune.html" aria-current="page"><svg aria-hidden="true" class="iv" viewBox="0 0 24 24"><path d="M3 15v-3a9 9 0 0 1 18 0v3 M3 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M16 13a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"/></svg>听声辩位</a>
+  <a class="exam-entry" href="exam.html">听力测试</a>
+ </nav>
+ <a id="contribute-here" class="record-link" href="community.html?tab=submit"><svg aria-hidden="true" class="iv" viewBox="0 0 24 24"><path d="M8 6a4 4 0 1 1 8 0v5a4 4 0 1 1-8 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg>录一句家乡话</a>
+</header>
+<main>
+  <div class="paper">
+    <header class="score-line">
+      <h2>听声辩位</h2><div class="stops" aria-label="进度"></div>
+      <b class="score">0 分</b>
+    </header>
+    <div id="round">
+      <section id="listening">
+        <div class="print"><img src="assets/tune-in.webp" width="760" height="507" alt=""></div>
+        <div class="air">
+          <strong id="step">第 1 站</strong>
+          <h3>这声乡音，从哪儿来？</h3>
+          <button id="listen" class="pill" disabled><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>正在调频…</span></button>
+          <span id="warn" role="status"></span>
+        </div>
+        <audio id="sample" preload="none"></audio>
+      </section>
+      <section class="chart">
+        <div id="geo" aria-label="地点选项地图">
+          <svg viewBox="0 0 920 650" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+          <div id="pins"></div>
+        </div>
+        <div id="answers"></div>
+      </section>
+      <div id="result" hidden>
+        <div role="status"><b id="reveal"></b><div id="what"></div><div class="origin"><a id="source" target="_blank" rel="noopener noreferrer">原声出处 ↗</a> · <a id="station">去当地电台 ↗</a></div></div>
+        <button class="pill" id="forward">下一站 →</button>
+      </div>
+    </div>
+    <section id="finish" hidden>
+      <div class="badge"><img src="assets/tune-in.webp" alt=""><div><p>本次得分</p><strong id="points"></strong><h3 id="rank"></h3><span id="best"></span></div></div>
+      <a class="exam-next" href="exam.html">热身结束，参加全国方言听力测试</a>
+      <div id="stamps"></div>
+      <details id="album"><summary></summary><div></div></details>
+      <div class="actions"><button class="pill" id="replay">再来五站</button><button class="pill" id="postcard">保存声音明信片</button><button class="pill" id="challenge">邀朋友挑战同一局</button></div>
+      <input aria-label="本局链接" id="url" readonly hidden>
+      <div id="shared" role="status"></div>
+      <a href="community.html?tab=submit" class="cta">我也来录一句家乡话 ↗</a>
+    </section>
+    <div id="failed" role="alert" hidden>调频暂时中断。<a href="./tune.html">重新连接</a></div>
+  </div>
+</main><script type="module" src="tune.js?v=20261212"></script></body></html>

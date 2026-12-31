@@ -11,8 +11,13 @@ export class VoicePlayer {
  async play(phrase){
   this.stop();this.phrase=phrase;const generation=this.generation;
   if(!phrase?.audio){this.setState('missing');return false;}
-  const url=new URL(phrase.audio,globalThis.location?.href||'http://localhost');if(!['http:','https:'].includes(url.protocol)){this.setState('error');return false;}
-  this.setState('loading');this.audio.src=phrase.audio;this.audio.load();
+  let src=phrase.audio;
+  if(src.startsWith('ugc:')){
+   this.setState('loading');try{src=await (await import('./dialect-api.js')).voiceURL(src)}catch{if(this.generation===generation)this.setState('error');return false}
+   if(this.generation!==generation){URL.revokeObjectURL(src);return false}
+  }
+  const url=new URL(src,globalThis.location?.href||'http://localhost');if(!['http:','https:'].includes(url.protocol)&&!(phrase.audio.startsWith('ugc:')&&url.protocol==='blob:')){this.setState('error');return false;}
+  this.setState('loading');if(this.audio.src.startsWith('blob:'))URL.revokeObjectURL(this.audio.src);this.audio.src=src;this.audio.load();
   try{
    if(phrase.start){await new Promise((resolve,reject)=>{if(this.audio.readyState>=1)return resolve();const done=()=>{cleanup();resolve();};const fail=()=>{cleanup();reject(new Error('load'));};const timeout=setTimeout(fail,12000);const cleanup=()=>{clearTimeout(timeout);this.audio.removeEventListener('loadedmetadata',done);this.audio.removeEventListener('error',fail);};this.audio.addEventListener('loadedmetadata',done);this.audio.addEventListener('error',fail);});if(generation!==this.generation)return false;this.audio.currentTime=phrase.start;}
    await this.audio.play();if(generation!==this.generation)return false;return true;

@@ -1,0 +1,15 @@
+.cv-votes{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0;font:500 14px/1.35 system-ui,"Microsoft YaHei",sans-serif}
+.cv-votes button,.cv-votes select{border:1px solid #839c8c;border-radius:22px;background:#fff9ec;color:#153e35;padding:6px 12px;min-height:36px;font:inherit;cursor:pointer;white-space:nowrap}
+.cv-votes button{display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:700;letter-spacing:normal}
+.cv-votes button svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cv-votes button:nth-child(2) svg{transform:rotate(180deg)}
+.cv-votes select{max-width:100%;width:auto;font-size:13px}
+.cv-votes button:hover{border-color:#153e35}
+.cv-votes button[aria-pressed=true]{background:#ffca55;border-color:#153e35;color:#153e35}
+.cv-votes button:nth-child(2)[aria-pressed=true]{background:#ffd9c9;border-color:#a23c23;color:#842b16}
+.cv-votes button:disabled{opacity:.65;cursor:wait}
+.cv-votes button:focus-visible,.cv-votes select:focus-visible{outline:2px solid #d86039;outline-offset:2px}
+.cv-votes [hidden],.cv-status:empty{display:none!important}
+.cv-status{font-size:13px;color:inherit}
+.cv-status a{color:inherit}
+@media(pointer:coarse){.cv-votes button,.cv-votes select{min-height:41px}}

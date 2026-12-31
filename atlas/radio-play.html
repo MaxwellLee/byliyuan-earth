@@ -1,1 +1,89 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>鸡同鸭讲 · 方言中国</title><link rel="canonical" href="https://dialect-earth-three-cities-20261104.pretty-park-3790.chatgpt.site/atlas/radio-play"><meta name="referrer" content="no-referrer"><script>location.replace("https://dialect-earth-three-cities-20261104.pretty-park-3790.chatgpt.site/atlas/radio-play" + location.search + location.hash);</script></head><body><p><a href="https://dialect-earth-three-cities-20261104.pretty-park-3790.chatgpt.site/atlas/radio-play">打开鸡同鸭讲</a></p></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153e35">
+  <title>鸡同鸭讲 · 方言中国</title>
+  <link rel="icon" href="assets/atlas-icon-v1.webp">
+  <link rel="preload" href="assets/radio-play/duo.webp" as="image">
+  <link rel="stylesheet" href="radio-play.css?v=1212">
+<link rel="stylesheet" href="hunao-nav.css?v=1231"><script defer src="hunao-nav.js?v=1231"></script></head>
+<body>
+  <main>
+    <nav>
+      <a href="./" aria-label="返回方言中国地图"><svg viewBox="0 0 24 24"><path d="M10 5l-7 7 7 7M3 12h18"/></svg>方言地图</a>
+      <div class="station" aria-hidden="true"><i></i>方言中国<span>双城剧场</span></div>
+      <a href="./community.html?tab=submit"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 1 0 14 0M12 18v4M9 22h6"/></svg>录家乡话</a>
+    </nav>
+    <header>
+      <div class="brand"><h1>鸡同鸭讲</h1><svg class="waves" viewBox="0 0 37 44" aria-hidden="true"><path d="M6 14q8 8 0 16M14 8q14 14 0 28M22 2q20 20 0 40"/></svg></div>
+      <div class="score"><div id="stamps" aria-hidden="true"></div><span id="score"></span></div>
+    </header>
+    <div class="programs" aria-label="选择节目" id="programs"></div>
+    <div class="deck">
+      <section class="radio" aria-label="双城剧场播放器">
+        <div class="studio">
+          <img src="assets/radio-play/duo.webp" width="1536" height="1024" fetchpriority="high" alt="两位主持人在复古广播室的麦克风前对坐">
+          <div class="takes">
+            <button class="person" type="button" id="person-y"><i></i><span id="label-y"></span></button>
+            <button class="person" type="button" id="person-s"><i></i><span id="label-s"></span></button>
+          </div>
+          <p id="subtitle" hidden></p>
+        </div>
+        <div class="panel">
+          <button id="play" type="button"><svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><span id="play-label">听对白</span></button>
+          <div class="on-air"><div class="meter" id="meter" aria-hidden="true"></div><p id="status" role="status"></p></div>
+          <button id="captions" aria-pressed="false" type="button">字幕</button>
+        </div>
+      </section>
+      <section id="quiz" aria-labelledby="scene-title">
+        <div class="cue"><span id="number"></span><i></i><span id="production"></span></div>
+        <h2 id="scene-title"></h2>
+        <p id="setup"></p>
+        <div class="card-bottom">
+          <h3 id="question"></h3>
+          <div id="choices"></div>
+          <div role="status" id="reveal" hidden>
+            <h3 id="result"></h3>
+            <p id="feedback"></p>
+          </div>
+          <div id="after" hidden>
+            <button id="next" type="button">下一场 →</button>
+            <button id="join" type="button">换我来接话</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <details>
+      <summary>对白与声音出处</summary>
+      <ol id="credits"></ol>
+      <p id="notice"></p>
+    </details>
+  </main>
+  <dialog id="booth" aria-labelledby="booth-title">
+    <section>
+      <div class="booth-head">
+        <h2 id="booth-title">换我来接话</h2>
+        <button id="close" type="button" aria-label="关闭录音室">×</button>
+      </div>
+      <button type="button" id="cue-line"></button>
+      <div id="booth-take">
+        <button id="record" type="button">开始录音</button>
+        <p id="mic-status" role="status">用家乡话回一句，最长 30 秒。</p>
+      </div>
+      <div id="booth-preview" hidden>
+        <div><button id="audition" type="button">听合演</button><button id="redo" type="button">重录</button></div>
+        <label>你的家乡<input id="city" maxlength="64" placeholder="例如，荆州·江陵" list="cities"></label>
+        <datalist id="cities"></datalist>
+        <label>你说了什么<input id="words" maxlength="100" placeholder="写下这句家乡话"></label>
+        <button id="send" type="button">带着录音去投稿 →</button>
+        <p id="save-status" role="status">会替换投稿页的旧草稿，核对后再提交。</p>
+        <a id="download" hidden>保存我的录音</a>
+      </div>
+    </section>
+  </dialog>
+  <audio id="audio" preload="none"></audio>
+  <script src="radio-play.js?v=1212" type="module"></script>
+</body>
+</html>

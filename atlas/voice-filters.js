@@ -1,4 +1,4 @@
-export const families = ['汉藏语系','阿尔泰语系','南岛语系','南亚语系','印欧语系'];
+export const families = ['汉藏语系','阿尔泰语系','南岛语系','南亚语系','印欧语系','朝鲜语系'];
 export const groups = ['官话','晋语','吴语','闽语','客家话','粤语','湘语','赣语','徽语','平话'];
 export const labels = {daily:'日常对话',classic:'经典语录',roast:'问候家人',other:'其他原声'};
 export const voiceNames = {male:'男声',female:'女声',mixed:'多人',unknown:'发声者待核'};
@@ -12,7 +12,7 @@ export function matches(record,scope){
 }
 export function verifiedLanguage(r){return Boolean(r.audio)&&['verified','supported'].includes(r.languageStatus);}
 export function regionalAudio(r){
-  return !['province','speaker-origin'].includes(r.geoScope) && verifiedLanguage(r) && !['decode_failed','decode_error','silent','unusable','failed'].includes(r.qualityStatus);
+  return (r.libraryOnly || !['province','speaker-origin'].includes(r.geoScope)) && verifiedLanguage(r) && !['decode_failed','decode_error','silent','unusable','failed'].includes(r.qualityStatus);
 }
 export function hasScope(scope){return Boolean(scope.family||scope.group||scope.voice||scope.tag);}
 export function filterControls(host,scope,change){
